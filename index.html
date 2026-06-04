@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Protótipo front-end do Sistema de Gestão Hospitalar e de Serviços de Saúde VidaPlus."
+    />
+    <title>VidaPlus SGHSS | Protótipo Front-end</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Pular para o conteúdo</a>
+
+    <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 11.2 12 4l9 7.2V21h-6v-6H9v6H3z" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2 21a6 6 0 0 1 12 0H2Zm11.5 0a5.8 5.8 0 0 0-1.7-4.1A5.2 5.2 0 0 1 22 21h-8.5Z" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M7 2h2v3h6V2h2v3h4v17H3V5h4V2Zm12 9H5v9h14v-9ZM5 7v2h14V7H5Z" />
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24">
+        <path d="M3 6h12a2 2 0 0 1 2 2v1.4l4-2.4v10l-4-2.4V16a2 2 0 0 1-2 2H3V6Zm2 2v8h10V8H5Z" />
+      </symbol>
+      <symbol id="icon-bed" viewBox="0 0 24 24">
+        <path d="M3 5h2v8h6V8h5a5 5 0 0 1 5 5v6h-2v-3H5v3H3V5Zm4 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm6 2h6a3 3 0 0 0-3-3h-3v3Z" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 20V4h2v14h14v2H4Zm4-4V9h3v7H8Zm5 0V5h3v11h-3Zm5 0v-5h3v5h-3Z" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 2 20 5v6c0 5-3.4 9.5-8 11-4.6-1.5-8-6-8-11V5l8-3Zm0 2.2L6 6.5V11c0 3.9 2.4 7.4 6 8.8 3.6-1.4 6-4.9 6-8.8V6.5l-6-2.3Zm-1 11.1-3.2-3.2 1.4-1.4L11 12.5l4.8-4.8 1.4 1.4-6.2 6.2Z" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="M10.5 4a6.5 6.5 0 0 1 5.1 10.5l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 10.5 4Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M12 22a3 3 0 0 0 2.8-2h-5.6A3 3 0 0 0 12 22Zm8-4H4l2-2.4V11a6 6 0 0 1 5-5.9V3h2v2.1a6 6 0 0 1 5 5.9v4.6l2 2.4Z" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <path d="M17 9h2v13H5V9h2V7a5 5 0 0 1 10 0v2Zm-2 0V7a3 3 0 0 0-6 0v2h6Zm-8 2v9h10v-9H7Z" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M11 4h2v8l3.3-3.3 1.4 1.4L12 15.8l-5.7-5.7 1.4-1.4L11 12V4ZM5 18h14v2H5v-2Z" />
+      </symbol>
+    </svg>
+
+    <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+      <div class="login-visual" aria-hidden="true">
+        <div class="brand-lockup">
+          <span class="brand-mark">V+</span>
+          <div>
+            <strong>VidaPlus</strong>
+            <span>SGHSS</span>
+          </div>
+        </div>
+        <div class="hospital-map">
+          <span class="map-node map-node-a"></span>
+          <span class="map-node map-node-b"></span>
+          <span class="map-node map-node-c"></span>
+          <span class="map-line map-line-a"></span>
+          <span class="map-line map-line-b"></span>
+          <div class="map-card">
+            <strong>Rede integrada</strong>
+            <span>Hospitais, clínicas, laboratórios e home care em um único painel.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-panel">
+        <div class="login-card">
+          <p class="eyebrow">Protótipo funcional Front-end</p>
+          <h1 id="loginTitle">Acesso ao sistema VidaPlus</h1>
+          <p class="login-copy">
+            Entre com um perfil simulado para navegar pelas telas principais do SGHSS.
+          </p>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <label for="email">E-mail institucional</label>
+            <input id="email" name="email" type="email" value="aluno@vidaplus.edu" autocomplete="email" />
+
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" value="projeto123" autocomplete="current-password" />
+
+            <div class="profile-chooser" aria-label="Selecionar perfil">
+              <button class="profile-option is-selected" type="button" data-role="Paciente">Paciente</button>
+              <button class="profile-option" type="button" data-role="Profissional">Profissional</button>
+              <button class="profile-option" type="button" data-role="Administrador">Administrador</button>
+            </div>
+
+            <button class="button primary-button full-width" type="submit">
+              <svg><use href="#icon-lock"></use></svg>
+              Entrar no protótipo
+            </button>
+          </form>
+
+          <div class="login-notes" role="note">
+            <span>LGPD</span>
+            <span>WCAG</span>
+            <span>Responsivo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell is-hidden" id="appShell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+        <div class="sidebar-brand">
+          <span class="brand-mark">V+</span>
+          <div>
+            <strong>VidaPlus</strong>
+            <span>SGHSS</span>
+          </div>
+        </div>
+
+        <div class="user-summary">
+          <div class="avatar" aria-hidden="true">AM</div>
+          <div>
+            <strong>Ana Martins</strong>
+            <span id="activeRole">Paciente</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="dashboard">
+            <svg><use href="#icon-home"></use></svg>
+            Painel
+          </button>
+          <button class="nav-item" data-view="patients">
+            <svg><use href="#icon-users"></use></svg>
+            Pacientes
+          </button>
+          <button class="nav-item" data-view="schedule">
+            <svg><use href="#icon-calendar"></use></svg>
+            Agenda
+          </button>
+          <button class="nav-item" data-view="telemedicine">
+            <svg><use href="#icon-video"></use></svg>
+            Telemedicina
+          </button>
+          <button class="nav-item" data-view="beds">
+            <svg><use href="#icon-bed"></use></svg>
+            Internações
+          </button>
+          <button class="nav-item" data-view="reports">
+            <svg><use href="#icon-chart"></use></svg>
+            Relatórios
+          </button>
+          <button class="nav-item" data-view="security">
+            <svg><use href="#icon-shield"></use></svg>
+            Segurança
+          </button>
+        </nav>
+
+        <button class="ghost-button logout-button" id="logoutButton" type="button">Sair</button>
+      </aside>
+
+      <div class="page-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menu">
+            <svg><use href="#icon-menu"></use></svg>
+          </button>
+
+          <div class="global-search">
+            <svg><use href="#icon-search"></use></svg>
+            <label class="sr-only" for="globalSearch">Buscar no sistema</label>
+            <input id="globalSearch" type="search" placeholder="Buscar paciente, consulta ou unidade" />
+          </div>
+
+          <div class="topbar-actions">
+            <button class="icon-button" id="textSizeButton" type="button" aria-label="Aumentar tamanho do texto">
+              A
+            </button>
+            <button class="icon-button" id="contrastButton" type="button" aria-label="Alternar alto contraste">
+              <svg><use href="#icon-shield"></use></svg>
+            </button>
+            <button class="icon-button notification-button" type="button" aria-label="Notificações">
+              <svg><use href="#icon-bell"></use></svg>
+              <span>3</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="mainContent" tabindex="-1">
+          <section class="view-panel is-active" id="dashboard" data-panel="dashboard">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Operação em tempo real</p>
+                <h2>Painel VidaPlus</h2>
+              </div>
+              <button class="button secondary-button" type="button" data-open-modal="appointmentModal">
+                <svg><use href="#icon-plus"></use></svg>
+                Nova consulta
+              </button>
+            </div>
+
+            <div class="metric-grid" aria-label="Indicadores do sistema">
+              <article class="metric-card">
+                <span>Consultas hoje</span>
+                <strong>128</strong>
+                <small>24 por telemedicina</small>
+              </article>
+              <article class="metric-card">
+                <span>Pacientes aguardando</span>
+                <strong>17</strong>
+                <small>Tempo médio: 18 min</small>
+              </article>
+              <article class="metric-card">
+                <span>Leitos ocupados</span>
+                <strong>82%</strong>
+                <small>12 leitos disponíveis</small>
+              </article>
+              <article class="metric-card metric-card-alert">
+                <span>Alertas LGPD</span>
+                <strong>2</strong>
+                <small>Revisar acessos sensíveis</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Fluxo do paciente</h3>
+                  <span class="status-pill success">Ativo</span>
+                </div>
+                <div class="flow-list">
+                  <div class="flow-step">
+                    <span>1</span>
+                    <div>
+                      <strong>Triagem digital</strong>
+                      <p>Coleta inicial de sintomas e prioridade de atendimento.</p>
+                    </div>
+                  </div>
+                  <div class="flow-step">
+                    <span>2</span>
+                    <div>
+                      <strong>Consulta ou exame</strong>
+                      <p>Agenda integrada para presencial, laboratório ou teleconsulta.</p>
+                    </div>
+                  </div>
+                  <div class="flow-step">
+                    <span>3</span>
+                    <div>
+                      <strong>Prontuário e prescrição</strong>
+                      <p>Histórico clínico acessível conforme perfil e consentimento.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Tempo médio de espera</h3>
+                  <button class="icon-button" type="button" aria-label="Baixar relatório">
+                    <svg><use href="#icon-download"></use></svg>
+                  </button>
+                </div>
+                <div class="bar-chart" aria-label="Grafico de barras do tempo medio de espera por unidade">
+                  <div style="--value: 52"><span>Hospital Central</span><strong>26 min</strong></div>
+                  <div style="--value: 36"><span>Clínica Norte</span><strong>18 min</strong></div>
+                  <div style="--value: 24"><span>Lab Vida</span><strong>12 min</strong></div>
+                  <div style="--value: 44"><span>Home care</span><strong>22 min</strong></div>
+                </div>
+              </section>
+
+              <section class="content-panel wide-panel">
+                <div class="panel-heading">
+                  <h3>Próximas ações críticas</h3>
+                  <span class="status-pill warning">Prioridade alta</span>
+                </div>
+                <div class="task-grid">
+                  <article>
+                    <strong>Revisar internação #2048</strong>
+                    <span>Paciente com alta prevista e pendência de prescrição.</span>
+                  </article>
+                  <article>
+                    <strong>Confirmar teleconsulta</strong>
+                    <span>Paciente precisa validar termo de consentimento.</span>
+                  </article>
+                  <article>
+                    <strong>Atualizar estoque</strong>
+                    <span>Material cirúrgico abaixo do mínimo na Unidade Sul.</span>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="patients" data-panel="patients">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Cadastro e atendimento</p>
+                <h2>Pacientes</h2>
+              </div>
+              <button class="button primary-button" type="button" data-open-modal="patientModal">
+                <svg><use href="#icon-plus"></use></svg>
+                Novo paciente
+              </button>
+            </div>
+
+            <div class="toolbar">
+              <label class="search-field" for="patientSearch">
+                <svg><use href="#icon-search"></use></svg>
+                <input id="patientSearch" type="search" placeholder="Pesquisar por nome, CPF ou condição" />
+              </label>
+              <select id="riskFilter" aria-label="Filtrar por risco">
+                <option value="Todos">Todos os riscos</option>
+                <option value="Alto">Alto risco</option>
+                <option value="Moderado">Risco moderado</option>
+                <option value="Baixo">Baixo risco</option>
+              </select>
+            </div>
+
+            <div class="patient-layout">
+              <section class="content-panel patient-list-panel">
+                <div class="panel-heading">
+                  <h3>Lista de pacientes</h3>
+                  <span id="patientCount" class="status-pill">0 registros</span>
+                </div>
+                <div class="patient-list" id="patientList" aria-live="polite"></div>
+              </section>
+
+              <aside class="content-panel patient-detail" id="patientDetail" aria-live="polite">
+                <div class="empty-state">
+                  <svg><use href="#icon-users"></use></svg>
+                  <strong>Selecione um paciente</strong>
+                  <span>O prontuário resumido aparecerá aqui.</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="schedule" data-panel="schedule">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Consultas, exames e escalas</p>
+                <h2>Agenda integrada</h2>
+              </div>
+              <button class="button primary-button" type="button" data-open-modal="appointmentModal">
+                <svg><use href="#icon-plus"></use></svg>
+                Agendar
+              </button>
+            </div>
+
+            <div class="schedule-grid">
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Hoje</h3>
+                  <span class="status-pill">06/06/2026</span>
+                </div>
+                <div class="appointment-list">
+                  <article class="appointment-card">
+                    <time>08:30</time>
+                    <div>
+                      <strong>Consulta cardiologia</strong>
+                      <span>Ana Martins - Dr. Rafael Costa</span>
+                    </div>
+                    <span class="status-pill success">Confirmada</span>
+                  </article>
+                  <article class="appointment-card">
+                    <time>10:00</time>
+                    <div>
+                      <strong>Exame laboratorial</strong>
+                      <span>Bruno Alves - Lab Vida</span>
+                    </div>
+                    <span class="status-pill">Aguardando</span>
+                  </article>
+                  <article class="appointment-card">
+                    <time>14:40</time>
+                    <div>
+                      <strong>Teleconsulta retorno</strong>
+                      <span>Helena Sousa - Dra. Marina Lima</span>
+                    </div>
+                    <span class="status-pill warning">Termo pendente</span>
+                  </article>
+                </div>
+              </section>
+
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Disponibilidade por unidade</h3>
+                </div>
+                <div class="unit-grid">
+                  <article>
+                    <strong>Hospital Central</strong>
+                    <span>Cardio, ortopedia, pronto atendimento</span>
+                    <meter min="0" max="100" value="76">76%</meter>
+                  </article>
+                  <article>
+                    <strong>Clínica Norte</strong>
+                    <span>Clínica médica, pediatria</span>
+                    <meter min="0" max="100" value="58">58%</meter>
+                  </article>
+                  <article>
+                    <strong>Telemedicina</strong>
+                    <span>Retornos, triagem, prescrição digital</span>
+                    <meter min="0" max="100" value="42">42%</meter>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="telemedicine" data-panel="telemedicine">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Atendimento online seguro</p>
+                <h2>Telemedicina</h2>
+              </div>
+              <button class="button secondary-button" type="button" id="startCallButton">
+                <svg><use href="#icon-video"></use></svg>
+                Iniciar sala
+              </button>
+            </div>
+
+            <div class="telemedicine-grid">
+              <section class="video-room" aria-label="Sala de teleconsulta simulada">
+                <div class="video-main">
+                  <div class="pulse-dot"></div>
+                  <strong>Paciente: Helena Sousa</strong>
+                  <span>Conexão criptografada simulada</span>
+                </div>
+                <div class="video-side">
+                  <strong>Dra. Marina Lima</strong>
+                  <span>CRM 123456</span>
+                </div>
+                <div class="call-controls">
+                  <button class="icon-button" type="button" aria-label="Ativar camera">
+                    <svg><use href="#icon-video"></use></svg>
+                  </button>
+                  <button class="icon-button danger-button" type="button" aria-label="Encerrar chamada">
+                    <svg><use href="#icon-close"></use></svg>
+                  </button>
+                  <button class="icon-button" type="button" aria-label="Verificar seguranca">
+                    <svg><use href="#icon-shield"></use></svg>
+                  </button>
+                </div>
+              </section>
+
+              <aside class="content-panel">
+                <div class="panel-heading">
+                  <h3>Prontuário da teleconsulta</h3>
+                  <span class="status-pill success">Autorizado</span>
+                </div>
+                <label for="teleNotes">Anotações clínicas</label>
+                <textarea id="teleNotes" rows="7">Paciente relata melhora parcial. Orientada hidratação e retorno em 7 dias.</textarea>
+                <label for="prescription">Prescrição digital</label>
+                <textarea id="prescription" rows="4">Dipirona 500 mg, se dor ou febre. Assinatura digital do profissional.</textarea>
+                <button class="button primary-button full-width" type="button">Salvar atendimento</button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="beds" data-panel="beds">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Administração hospitalar</p>
+                <h2>Internações e leitos</h2>
+              </div>
+            </div>
+
+            <div class="beds-layout">
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Mapa de leitos</h3>
+                  <span class="status-pill">48 leitos</span>
+                </div>
+                <div class="bed-map" aria-label="Mapa visual de leitos">
+                  <button class="bed is-busy">101</button>
+                  <button class="bed is-busy">102</button>
+                  <button class="bed is-free">103</button>
+                  <button class="bed is-cleaning">104</button>
+                  <button class="bed is-busy">201</button>
+                  <button class="bed is-free">202</button>
+                  <button class="bed is-busy">203</button>
+                  <button class="bed is-free">204</button>
+                  <button class="bed is-cleaning">301</button>
+                  <button class="bed is-busy">302</button>
+                  <button class="bed is-free">303</button>
+                  <button class="bed is-busy">304</button>
+                </div>
+              </section>
+
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Legenda e ações</h3>
+                </div>
+                <div class="legend-list">
+                  <span><i class="legend-color busy"></i>Ocupado</span>
+                  <span><i class="legend-color free"></i>Livre</span>
+                  <span><i class="legend-color cleaning"></i>Higienização</span>
+                </div>
+                <div class="task-grid single-column">
+                  <article>
+                    <strong>Alta prevista</strong>
+                    <span>Leito 203 - previsão para 16h.</span>
+                  </article>
+                  <article>
+                    <strong>Solicitação de transferência</strong>
+                    <span>UTI para enfermaria, aguardando validação médica.</span>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="reports" data-panel="reports">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Indicadores e tomada de decisão</p>
+                <h2>Relatórios</h2>
+              </div>
+              <button class="button secondary-button" type="button">
+                <svg><use href="#icon-download"></use></svg>
+                Exportar
+              </button>
+            </div>
+
+            <div class="reports-grid">
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Atendimentos por canal</h3>
+                </div>
+                <div class="donut-chart" role="img" aria-label="Grafico com atendimentos presenciais, exames e telemedicina">
+                  <span>1.842</span>
+                  <small>mês atual</small>
+                </div>
+                <div class="legend-list">
+                  <span><i class="legend-color presencial"></i>Presencial</span>
+                  <span><i class="legend-color exames"></i>Exames</span>
+                  <span><i class="legend-color tele"></i>Telemedicina</span>
+                </div>
+              </section>
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Suprimentos críticos</h3>
+                  <span class="status-pill warning">3 alertas</span>
+                </div>
+                <div class="supply-list">
+                  <div><strong>Luvas P</strong><meter min="0" max="100" value="22">22%</meter></div>
+                  <div><strong>Soro fisiológico</strong><meter min="0" max="100" value="35">35%</meter></div>
+                  <div><strong>Máscaras N95</strong><meter min="0" max="100" value="48">48%</meter></div>
+                </div>
+              </section>
+              <section class="content-panel wide-panel">
+                <div class="panel-heading">
+                  <h3>Resumo financeiro</h3>
+                </div>
+                <div class="finance-row">
+                  <article><span>Receita estimada</span><strong>R$ 824 mil</strong></article>
+                  <article><span>Custo operacional</span><strong>R$ 512 mil</strong></article>
+                  <article><span>Glosas pendentes</span><strong>R$ 38 mil</strong></article>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="security" data-panel="security">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Segurança, compliance e LGPD</p>
+                <h2>Controle de acesso</h2>
+              </div>
+            </div>
+
+            <div class="security-grid">
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Perfis e permissões</h3>
+                </div>
+                <div class="access-table" role="table" aria-label="Matriz de permissoes">
+                  <div role="row">
+                    <strong role="columnheader">Perfil</strong>
+                    <strong role="columnheader">Pacientes</strong>
+                    <strong role="columnheader">Prontuários</strong>
+                    <strong role="columnheader">Relatórios</strong>
+                  </div>
+                  <div role="row">
+                    <span>Paciente</span><span>Próprio</span><span>Leitura</span><span>Não</span>
+                  </div>
+                  <div role="row">
+                    <span>Profissional</span><span>Atendidos</span><span>Edição</span><span>Parcial</span>
+                  </div>
+                  <div role="row">
+                    <span>Administrador</span><span>Todos</span><span>Auditoria</span><span>Completo</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-panel">
+                <div class="panel-heading">
+                  <h3>Logs de auditoria</h3>
+                  <span class="status-pill success">Registrando</span>
+                </div>
+                <div class="audit-list">
+                  <article>
+                    <strong>09:12 - Prontuário acessado</strong>
+                    <span>Dra. Marina Lima visualizou paciente Helena Sousa.</span>
+                  </article>
+                  <article>
+                    <strong>09:40 - Receita emitida</strong>
+                    <span>Assinatura digital vinculada ao atendimento #8791.</span>
+                  </article>
+                  <article>
+                    <strong>10:05 - Tentativa bloqueada</strong>
+                    <span>Perfil paciente tentou acessar relatório administrativo.</span>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="patientModal" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+      <div class="modal-card">
+        <div class="modal-heading">
+          <h2 id="patientModalTitle">Novo paciente</h2>
+          <button class="icon-button" type="button" data-close-modal aria-label="Fechar">
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <form id="patientForm" class="modal-form" novalidate>
+          <label for="newPatientName">Nome completo</label>
+          <input id="newPatientName" name="name" type="text" required placeholder="Ex.: Camila Rocha" />
+          <label for="newPatientCpf">CPF</label>
+          <input id="newPatientCpf" name="cpf" type="text" required placeholder="000.000.000-00" />
+          <label for="newPatientCondition">Condição principal</label>
+          <input id="newPatientCondition" name="condition" type="text" required placeholder="Ex.: Hipertensão" />
+          <label for="newPatientRisk">Risco</label>
+          <select id="newPatientRisk" name="risk" required>
+            <option>Baixo</option>
+            <option>Moderado</option>
+            <option>Alto</option>
+          </select>
+          <button class="button primary-button full-width" type="submit">Salvar paciente</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentModalTitle">
+      <div class="modal-card">
+        <div class="modal-heading">
+          <h2 id="appointmentModalTitle">Agendar consulta</h2>
+          <button class="icon-button" type="button" data-close-modal aria-label="Fechar">
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <form id="appointmentForm" class="modal-form" novalidate>
+          <label for="appointmentPatient">Paciente</label>
+          <input id="appointmentPatient" name="patient" type="text" required placeholder="Nome do paciente" />
+          <label for="appointmentType">Tipo de atendimento</label>
+          <select id="appointmentType" name="type" required>
+            <option>Consulta presencial</option>
+            <option>Teleconsulta</option>
+            <option>Exame laboratorial</option>
+          </select>
+          <label for="appointmentDate">Data e horário</label>
+          <input id="appointmentDate" name="date" type="datetime-local" required />
+          <button class="button primary-button full-width" type="submit">Confirmar agendamento</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
